@@ -10,12 +10,12 @@ pipeline{
             }
         }
         stage("ziping and uploading"){
-               
             steps {
                 
                 withCredentials([aws(credentialsId: AWS_CREDENTIALS_ID, variablePrefix: 'AWS')]) {
-                    sh 'aws s3 cp dynamo_bd.py s3://devops-eval-buck-1'
+                    sh 'aws s3 cp dynamo_db.py s3://devops-eval-buck-1'
                 }
+        }
         }
     }
 }
