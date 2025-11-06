@@ -12,10 +12,24 @@ pipeline{
         stage("ziping and uploading"){
             steps {
                 
+                sh "zip lambda_function.zip lambda_function.py"
                 withCredentials([aws(credentialsId: AWS_CREDENTIALS_ID, variablePrefix: 'AWS')]) {
-                    sh 'aws s3 cp dynamo_db.py s3://devops-eval-buck-1'
+                    sh 'aws s3 lambda_function.zip s3://devops-eval-buck-1'
                 }
         }
+        }
+        stage("updating bucket"){
+            steps{
+
+                withCredentials([aws(credentialsId: AWS_CREDENTIALS_ID, variablePrefix: 'AWS')]){
+                sh "aws lambda update-function-code \
+                --function-name lambda_handler \
+                --s3-bucket devops-eval-buck-1  \
+                --s3-key lambda_function.zip \
+                --publish"
+                }
+
+            }
         }
     }
 }

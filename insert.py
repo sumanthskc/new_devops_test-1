@@ -1,6 +1,6 @@
 import boto3
 import json
-import requests
+
 
 table_name = "Emp_Id"
 
